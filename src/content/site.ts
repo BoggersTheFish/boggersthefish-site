@@ -1,9 +1,9 @@
 export const site = {
   name: "BoggersTheFish",
-  tagline: "Software, worlds & research",
-  title: "Ben Michalek — software, worlds & research",
+  tagline: "Software development and AI research",
+  title: "Ben Michalek — software development and AI research",
   description:
-    "Ben Michalek’s personal site for software, Minecraft worlds, mathematical experiments, archives and published research.",
+    "Projects, open-source software and published AI research by Ben Michalek (BoggersTheFish).",
   url: "https://www.boggersthefish.com",
   email: "boggersthefish@gmail.com",
   domainEmail: "boggersthefish@boggersthefish.com",

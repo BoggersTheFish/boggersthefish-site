@@ -38,13 +38,13 @@ const experiments = [
 export default function Lab() {
   return (
     <div className="shell">
-      <PageHeading title="The lab">
-        Mathematical drawings, public experiments and notes on prototypes.
+      <PageHeading title="Experiments">
+        Interactive mathematical demonstrations and experimental software projects.
       </PageHeading>
       <section className="drawing-band lab-drawing" aria-labelledby="lab-drawing-title">
         <div className="drawing-spread">
           <div className="drawing-copy">
-            <h2 id="lab-drawing-title">Draw the relationship.</h2>
+            <h2 id="lab-drawing-title">Polar curve demonstration</h2>
             <p>Set the number of cycles per turn. The curve modulates its radius as it travels around the centre. Phase moves the peaks.</p>
           </div>
           <DrawingTable />
@@ -53,7 +53,7 @@ export default function Lab() {
       <section className="section">
         <div className="section-header">
           <div>
-            <p className="eyebrow">Open notebooks</p>
+            <p className="eyebrow"></p>
             <h2>Public experiments</h2>
           </div>
         </div>
@@ -61,7 +61,7 @@ export default function Lab() {
           {experiments.map((p) => (
             <Link className="reading-row" href={p.href} key={p.title}>
               <p className="eyebrow">{p.label}</p>
-              <h3>{p.title} ↗</h3>
+              <h3>{p.title}</h3>
               <p>{p.body}</p>
             </Link>
           ))}
@@ -70,7 +70,7 @@ export default function Lab() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="section-header">
           <div>
-            <p className="eyebrow">Behind the scenes</p>
+            <p className="eyebrow"></p>
             <h2>Private prototypes</h2>
           </div>
           <p>
@@ -88,7 +88,7 @@ export default function Lab() {
                 key={p.slug}
               >
                 <p className="eyebrow">{p.status}</p>
-                <h3>{p.title} ↗</h3>
+                <h3>{p.title}</h3>
                 <p>{p.summary}</p>
               </Link>
             ))}

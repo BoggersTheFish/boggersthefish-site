@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { PageHeading, TextLink } from "@/components/Editorial";
-import { FishMark } from "@/components/FishMark";
 import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "About Ben Michalek",
@@ -11,13 +10,11 @@ export const metadata = pageMetadata({
 export default function About() {
   return (
     <div className="shell">
-      <PageHeading title="Hi, I’m Ben.">
-        I’m Ben Michalek, known online as BoggersTheFish. I develop software, run experiments and make tools for keeping and revisiting old work.
+      <PageHeading title="About">
+        I am a software developer and independent researcher, publishing work as BoggersTheFish.
       </PageHeading>
       <section className="prose-columns">
-        <div className="about-sigil">
-          <FishMark />
-        </div>
+        <h2>Technical interests</h2>
         <div>
           <p>
             I work across AI research, personal computing, archival tools and
@@ -32,8 +29,7 @@ export default function About() {
             Minecraft community.
           </p>
           <p>
-            I like following an idea far enough that it meets a real constraint.
-            That is usually where the useful questions start.
+            My technical work includes Python, Kotlin, TypeScript and OpenCL.
           </p>
         </div>
       </section>
@@ -67,14 +63,14 @@ export default function About() {
         </div>
         <div className="reading-grid">
           <Link href="/projects" className="reading-row">
-            <h3>What I build ↗</h3>
+            <h3>Projects</h3>
             <p>
               Selected work, the questions behind it, and where each project
               stands.
             </p>
           </Link>
           <Link href="/contact" className="reading-row">
-            <h3>Start a conversation ↗</h3>
+            <h3>Contact</h3>
             <p>
               Research, engineering, collaboration—or a problem worth thinking
               about.

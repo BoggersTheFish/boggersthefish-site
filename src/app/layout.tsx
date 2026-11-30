@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./pressroom.css";
 import "./atlas.css";
+import "./professional.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/content/site";

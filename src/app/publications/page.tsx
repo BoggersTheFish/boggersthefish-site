@@ -31,7 +31,7 @@ export default function Publications() {
                   <TextLink
                     href={i === 0 ? "/work/prime" : "/work/adaptive-state"}
                   >
-                    Read the case study
+                    Project details
                   </TextLink>
                 </div>
               </div>
@@ -49,9 +49,7 @@ export default function Publications() {
       </section>
       <section className="prose-columns">
         <h2>
-          Reading the
-          <br />
-          evidence trail.
+          Evaluation notes
         </h2>
         <div>
           <p>
@@ -72,12 +70,12 @@ export default function Publications() {
       <section className="section reading-grid">
         <Link href="/archive" className="reading-row">
           <p className="eyebrow">History & context</p>
-          <h2>Research archive ↗</h2>
+          <h2>Research archive</h2>
           <p>Receipts, earlier project pages, documentation and field notes.</p>
         </Link>
         <a href="https://github.com/BoggersTheFish" className="reading-row">
           <p className="eyebrow">Source code</p>
-          <h2>Public repositories ↗</h2>
+          <h2>Public repositories</h2>
           <p>Read version-specific claims and licences in each project.</p>
         </a>
       </section>

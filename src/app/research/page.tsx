@@ -33,7 +33,7 @@ export default function Research() {
       <section className="section">
         <div className="section-header">
           <div>
-            <h2>Proposal → evidence → authority.</h2>
+            <h2>Verification workflow</h2>
           </div>
           <p>
             Select a stage to see what it does—and what it is not allowed to
@@ -52,7 +52,7 @@ export default function Research() {
       <div className="reading-grid">
         <Link href="/work/prime" className="reading-row">
           <p className="eyebrow">Published software / v1.0.0</p>
-          <h2>PRIME ↗</h2>
+          <h2>PRIME</h2>
           <p>
             Selective information acquisition, persistent representation repair
             and explicit abstention in finite research settings.
@@ -60,7 +60,7 @@ export default function Research() {
         </Link>
         <Link href="/work/adaptive-state" className="reading-row">
           <p className="eyebrow">Published software / v0.2.0</p>
-          <h2>Adaptive state abstraction ↗</h2>
+          <h2>Adaptive state abstraction</h2>
           <p>
             Compact state construction under partial observability, including
             the failed initial evaluation and separately frozen correction.
@@ -68,7 +68,7 @@ export default function Research() {
         </Link>
         <Link href="/work/thinking-system" className="reading-row">
           <p className="eyebrow">Canonical repository / alpha</p>
-          <h2>Thinking System ↗</h2>
+          <h2>Thinking System</h2>
           <p>
             The public kernel, structured reasoning substrate and wider research
             lineage. Implementation and roadmap remain distinct.
@@ -76,7 +76,7 @@ export default function Research() {
         </Link>
         <Link href="/lab" className="reading-row">
           <p className="eyebrow">Exploratory work</p>
-          <h2>The laboratory ↗</h2>
+          <h2>Experiments</h2>
           <p>
             Finite language experiments, custom GPU tooling and ongoing
             investigations that have not become release claims.
@@ -108,7 +108,7 @@ export default function Research() {
       <section className="section">
         <p className="eyebrow">Earlier formulations</p>
         <h2 className="serif text-4xl mt-4 mb-5">
-          From wave dynamics to explicit authority.
+          Earlier graph-based research
         </h2>
         <p className="max-w-2xl text-sm" style={{ color: "var(--muted)" }}>
           The older work explores tension, graph relaxation, propagation and

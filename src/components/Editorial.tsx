@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { SystemDrawing } from "./SystemDrawing";
-import { EnthusiaScene } from "./EnthusiaScene";
+import { ArrowUpRight } from "lucide-react";
 import type { CaseStudy } from "@/content/work";
 export function TextLink({
   href,
@@ -12,7 +11,7 @@ export function TextLink({
   return (
     <Link href={href} className="text-link">
       {children}
-      <span aria-hidden="true">↗</span>
+      <ArrowUpRight size={15} aria-hidden="true"/>
     </Link>
   );
 }
@@ -36,19 +35,12 @@ export function PageHeading({
 export function WorkEntry({ project }: { project: CaseStudy }) {
   return (
     <Link href={`/work/${project.slug}`} className="catalogue-entry">
-      <div className="catalogue-art exhibit-art" data-project={project.slug} aria-hidden="true">
-        {project.slug === "enthusia" ? (
-          <EnthusiaScene sizes="(max-width: 480px) 95vw, 30vw" />
-        ) : (
-          <SystemDrawing kind={project.visual} />
-        )}
-      </div>
       <div>
         <p className="catalogue-label">{project.category} · {project.status}</p>
         <h2>{project.title}</h2>
         <p>{project.summary}</p>
       </div>
-      <span className="catalogue-arrow" aria-hidden="true">↗</span>
+      <ArrowUpRight className="catalogue-arrow" size={18} aria-hidden="true"/>
     </Link>
   );
 }

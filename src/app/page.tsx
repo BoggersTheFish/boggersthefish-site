@@ -1,78 +1,66 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { DrawingTable } from "@/components/DrawingTable";
-import { EnthusiaScene } from "@/components/EnthusiaScene";
-import { SystemDrawing } from "@/components/SystemDrawing";
+import { ArrowUpRight, Github, Mail } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/content/site";
-import { publications } from "@/content/current";
-import { enthusiaScene } from "@/lib/exhibits";
+import { publications, verifiedLinks } from "@/content/current";
 
 export const metadata = pageMetadata({ title: site.title, description: site.description, path: "/" });
 
-const index = [
-  { n: "01", title: "Thinking System", category: "Research / software", href: "/work/thinking-system", description: "Verifier-first reasoning, explicit state and inspectable evidence." },
-  { n: "02", title: "PRIME", category: "Published research", href: "/research", description: "Finite adaptive representation and bounded cognition." },
-  { n: "03", title: "Enthusia", category: "Worlds / engineering", href: "/work/enthusia", description: "Persistent multiplayer worlds, markets and guild systems." },
-  { n: "04", title: "The archive", category: "Records / chronology", href: "/archive", description: "Project lineage, earlier experiments and the underlying public record." },
+const projects = [
+  { title: "Thinking System", href: "/work/thinking-system", category: "Python · Alpha", summary: "Research into structured reasoning, graph-based state and verifier-gated updates.", source: verifiedLinks.thinkingSystem },
+  { title: "PRIME", href: "/work/prime", category: "Python · Published software", summary: "A finite architecture for selective information acquisition, representation repair and abstention.", source: verifiedLinks.prime },
+  { title: "Adaptive state abstraction", href: "/work/adaptive-state", category: "Python · Published software", summary: "Experiments on memory representation and evidence-based state repair under partial observability.", source: verifiedLinks.adaptiveStateRepo },
+  { title: "Enthusia", href: "/work/enthusia", category: "Kotlin / Java · Public code", summary: "Minecraft server development, including player markets, guilds and cross-platform integrations.", source: verifiedLinks.enthusiaMarket },
+  { title: "BoggersTheDatabase", href: "/work/database", category: "Private project", summary: "Local-first personal archival infrastructure, indexing, provenance and search." },
+  { title: "Photo Registry", href: "/work/photo-registry", category: "Private prototype", summary: "Non-destructive photograph cataloguing, metadata review and scanning workflows." },
 ];
 
 export default function Home() {
   return (
-    <div className="atlas-home">
-      <section className="shell atlas-hero" aria-labelledby="cover-title">
-        <div className="atlas-topline"><span>Independent work / Ben Michalek</span><span>Personal index — 2026</span></div>
-        <div className="atlas-intro">
-          <div>
-            <h1 id="cover-title">Boggers<span>The</span>Fish<span className="atlas-period">.</span></h1>
-            <p className="atlas-lede">I build systems.<br/>I keep the evidence.</p>
-          </div>
-          <div className="atlas-intro-note">
-            <p>Research software, persistent virtual worlds and archival tools. A record of what I have made, what works, and what I am still figuring out.</p>
-            <Link className="atlas-action" href="/about">About me <ArrowRight size={18} aria-hidden="true"/></Link>
-          </div>
-        </div>
-        <div className="atlas-index" aria-label="Featured projects">
-          {index.map(item => <Link className="atlas-index-row" key={item.n} href={item.href}>
-            <span className="atlas-number">{item.n}</span>
-            <span className="atlas-index-name">{item.title}</span>
-            <span className="atlas-category">{item.category}</span>
-            <span className="atlas-index-description">{item.description}</span>
-            <ArrowUpRight size={21} strokeWidth={1.6} aria-hidden="true"/>
-          </Link>)}
-        </div>
-        <div className="atlas-index-foot"><span>Selected entries from the public collection</span><Link href="/projects" className="atlas-action">View all work <ArrowRight size={17} aria-hidden="true"/></Link></div>
-      </section>
-      <section className="shell atlas-work" aria-labelledby="work-title">
-        <header className="atlas-section-title"><span>01 / Selected work</span><h2 id="work-title">Two kinds of systems.</h2></header>
-        <div className="atlas-work-grid">
-          <article className="atlas-work-item">
-            <Link className="atlas-art atlas-world" href="/work/enthusia" aria-label="Explore Enthusia"><EnthusiaScene sizes="(max-width: 750px) 95vw, 48vw"/></Link>
-            <div className="atlas-image-caption"><span>01 — Virtual worlds</span><a href={enthusiaScene.source}>Season 1 / source</a></div>
-            <h3><Link href="/work/enthusia">Enthusia <ArrowUpRight aria-hidden="true" size={24}/></Link></h3>
-            <p>Engineering the rules, economies and persistent infrastructure behind a Minecraft community.</p>
-          </article>
-          <article className="atlas-work-item">
-            <Link className="atlas-art atlas-diagram" href="/work/thinking-system" aria-label="Explore Thinking System"><SystemDrawing kind="authority"/></Link>
-            <div className="atlas-image-caption"><span>02 — Computational systems</span><span>Architecture / schematic</span></div>
-            <h3><Link href="/work/thinking-system">Thinking System <ArrowUpRight aria-hidden="true" size={24}/></Link></h3>
-            <p>Reasoning systems where proposals, explicit constraints and verification have separate roles.</p>
-          </article>
+    <div className="shell professional-home">
+      <section className="profile-intro">
+        <h1>Ben Michalek</h1>
+        <p className="profile-subtitle">Software development and independent AI research</p>
+        <p className="profile-summary">I develop research software focused on structured reasoning and verification, alongside Minecraft server plugins and personal data management tools. I publish source code, experimental results and software releases under the name BoggersTheFish.</p>
+        <div className="profile-links">
+          <a href={site.github}><Github size={18} aria-hidden="true"/> GitHub</a>
+          <a href={site.huggingFace}>Hugging Face <ArrowUpRight size={15} aria-hidden="true"/></a>
+          <a href={site.zenodo}>Zenodo <ArrowUpRight size={15} aria-hidden="true"/></a>
+          <a href={`mailto:${site.email}`}><Mail size={17} aria-hidden="true"/> Email</a>
         </div>
       </section>
-      <section className="shell atlas-laboratory" aria-labelledby="drawing-title">
-        <header className="atlas-section-title"><span>02 / The laboratory</span><h2 id="drawing-title">An instrument, not an illustration.</h2></header>
-        <div className="atlas-instrument drawing-band">
-          <div className="drawing-copy"><p className="press-label">Experiment 01 / Polar curves</p><h3>Draw the relationship.</h3><p>Change the ratio and phase to explore how a closed curve forms. The geometry responds directly to your input.</p><Link className="atlas-action" href="/lab">Explore experiments <ArrowRight size={18} aria-hidden="true"/></Link></div>
-          <DrawingTable />
+      <section className="professional-section" aria-labelledby="projects-title">
+        <div className="professional-heading"><h2 id="projects-title">Projects</h2><Link href="/projects">All projects <ArrowUpRight size={15} aria-hidden="true"/></Link></div>
+        <div className="professional-projects">
+          {projects.map(p => <article key={p.href} className="professional-project">
+            <div className="project-meta">{p.category}</div>
+            <h3><Link href={p.href}>{p.title}<ArrowUpRight size={17} aria-hidden="true"/></Link></h3>
+            <p>{p.summary}</p>
+            {p.source && <a className="project-source" href={p.source}>Source / release <ArrowUpRight size={13} aria-hidden="true"/></a>}
+          </article>)}
         </div>
       </section>
-      <section className="shell atlas-records" aria-labelledby="record-title">
-        <header className="atlas-section-title"><span>03 / The record</span><h2 id="record-title">Research &amp; provenance.</h2></header>
-        <div className="press-publications">
-          {publications.map(publication => <article key={publication.doi}><p className="press-label">{publication.date}</p><div><h3><a href={publication.href}>{publication.title}</a></h3><p>{publication.summary}</p></div><a className="atlas-action" href={publication.href}>Zenodo <ArrowUpRight size={16} aria-hidden="true"/></a></article>)}
+      <section className="professional-section" aria-labelledby="results-title">
+        <div className="professional-heading"><h2 id="results-title">Research results</h2><Link href="/research">Research overview <ArrowUpRight size={15} aria-hidden="true"/></Link></div>
+        <div className="research-summary">
+          <article><h3>PRIME v1.0.0</h3><div className="result-value">97 / 100</div><p>Fresh test worlds with authorised passes; 3 abstentions and no incorrect authorised worlds.</p><a href={verifiedLinks.prime}>Release and methodology <ArrowUpRight size={14} aria-hidden="true"/></a></article>
+          <article><h3>Adaptive state abstraction v0.2.0</h3><div className="result-value">99.998%</div><p>Reported success across 20 new seeds after a separately frozen correction. The original evaluation failed at 79.786%.</p><a href={verifiedLinks.adaptiveState}>Release and methodology <ArrowUpRight size={14} aria-hidden="true"/></a></article>
         </div>
-        <div className="atlas-record-links"><Link href="/publications">Publications <ArrowRight size={19} aria-hidden="true"/></Link><Link href="/proof-bank">Proof bank <ArrowRight size={19} aria-hidden="true"/></Link><Link href="/archive">Archive <ArrowRight size={19} aria-hidden="true"/></Link></div>
+        <p className="result-note">Results are from the linked software deposits and apply to their specific experimental conditions. They are not general AI capability claims.</p>
+      </section>
+      <section className="professional-section" aria-labelledby="publications-title">
+        <div className="professional-heading"><h2 id="publications-title">Publications</h2><Link href="/publications">Publication details <ArrowUpRight size={15} aria-hidden="true"/></Link></div>
+        <div className="professional-publications">
+          {publications.map(p => <article key={p.doi}><div><h3><a href={p.href}>{p.title}</a></h3><p>{p.date} · {p.type} · DOI {p.doi}</p></div><a href={p.href} aria-label={`Zenodo record for ${p.title}`}>Zenodo <ArrowUpRight size={15} aria-hidden="true"/></a></article>)}
+        </div>
+      </section>
+      <section className="professional-section resource-section" aria-labelledby="resources-title">
+        <div className="professional-heading"><h2 id="resources-title">Resources</h2></div>
+        <div className="resource-links">
+          <Link href="/lab"><strong>Experiments</strong><span>Interactive demos and prototypes.</span><ArrowUpRight size={17} aria-hidden="true"/></Link>
+          <Link href="/proof-bank"><strong>Proof bank</strong><span>Tests, receipts and limitations.</span><ArrowUpRight size={17} aria-hidden="true"/></Link>
+          <Link href="/archive"><strong>Project history</strong><span>Earlier work, notes and documentation.</span><ArrowUpRight size={17} aria-hidden="true"/></Link>
+        </div>
       </section>
     </div>
   );

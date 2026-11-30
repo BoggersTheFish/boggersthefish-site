@@ -20,7 +20,7 @@ export const work: CaseStudy[] = [
     category: "Research",
     status: "Published software",
     summary:
-      "An AI proposal should have to earn its place in the system. PRIME makes that boundary explicit.",
+      "Finite verifier-governed architecture for selective information acquisition, representation repair and abstention.",
     question:
       "How can a system decide what to investigate, revise its working representation and know when to abstain—without letting the mechanism proposing a change certify its own answer?",
     approach:
@@ -88,7 +88,7 @@ export const work: CaseStudy[] = [
     category: "Creative engineering",
     status: "Public code",
     summary:
-      "Markets, guilds and persistent worlds: engineering the systems that let a multiplayer community build its own stories.",
+      "Minecraft server plugins for markets, guilds, cross-platform interfaces and persistent player data.",
     question:
       "A persistent multiplayer world needs more than a collection of commands. How do ownership, trade, permissions and player interfaces remain coherent as the community grows?",
     approach:
@@ -150,7 +150,7 @@ export const work: CaseStudy[] = [
     category: "Research",
     status: "Published software",
     summary:
-      "What should a system remember? A bounded experiment in repairing, retaining and retiring representations.",
+      "Experimental software for adaptive state representation under partial observability.",
     question:
       "Under partial observability, the current observation may not be enough. Can held-out evidence justify a compact memory representation, and can the system retire it when it is no longer useful?",
     approach:
