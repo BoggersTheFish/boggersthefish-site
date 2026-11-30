@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArchiveGallery } from "@/components/ArchiveGallery";
+import { ArrowUpRight } from "lucide-react";
 import { ArchiveTimeline } from "@/components/ArchiveTimeline";
 import { PageHeading } from "@/components/Editorial";
 import { pageMetadata } from "@/lib/metadata";
@@ -65,16 +65,15 @@ export default function Archive() {
       <PageHeading title="The archive">
         Project history, older interfaces and the records behind the research.
       </PageHeading>
-      <ArchiveGallery />
-      <ArchiveTimeline />
-      <section className="section reading-grid">
-        {routes.map(([, title, href, body]) => (
-          <Link key={href} href={href} className="reading-row">
-            <h2>{title} ↗</h2>
-            <p>{body}</p>
+      <section className="archive-register" aria-label="Archive collection">
+        {routes.map(([number, title, href, body]) => (
+          <Link key={href} href={href} className="archive-register-row">
+            <span className="atlas-number">{number}</span><h2>{title}</h2>
+            <p>{body}</p><ArrowUpRight size={20} aria-hidden="true"/>
           </Link>
         ))}
       </section>
+      <ArchiveTimeline />
     </div>
   );
 }

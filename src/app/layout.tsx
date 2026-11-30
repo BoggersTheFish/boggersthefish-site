@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./pressroom.css";
+import "./atlas.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/content/site";
@@ -96,7 +97,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3ede0",
+  themeColor: "#121117",
   colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
@@ -144,7 +145,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('bf-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()`,
+            __html: `(function(){try{var t=localStorage.getItem('bf-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:'dark'}catch(e){}})()`,
           }}
         />
         <script

@@ -28,8 +28,8 @@ export function DrawingTable() {
           <title id={label}>{description}</title>
           <path d="M400 0v520M0 260h800" stroke="currentColor" strokeDasharray="5 7" opacity=".55" />
           <path d={baseline} fill="none" stroke="#e5e9ff" opacity=".53" strokeWidth="1.5" />
-          <path d={trace} fill="none" stroke="#f2ff8d" strokeWidth="4" strokeLinejoin="round" />
-          <circle cx="400" cy="260" r="7" fill="#1b39a0" stroke="currentColor" />
+          <path d={trace} fill="none" stroke="#d4bdff" strokeWidth="4" strokeLinejoin="round" />
+          <circle cx="400" cy="260" r="7" fill="#201a2c" stroke="currentColor" />
         </svg>
       </figure>
       <div className="plot-instruments">
@@ -50,7 +50,7 @@ export function DrawingTable() {
         </div>
       </div>
       <p className="plot-key" role="status">
-        The yellow curve closes after {cycles} {cycles === 1 ? "cycle" : "cycles"} and {turns} {turns === 1 ? "turn" : "turns"}. The white line is the 1 : 1 reference.
+        The violet curve closes after {cycles} {cycles === 1 ? "cycle" : "cycles"} and {turns} {turns === 1 ? "turn" : "turns"}. The white line is the 1 : 1 reference.
       </p>
     </div>
   );

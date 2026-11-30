@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FishMark } from "./FishMark";
+import { SunMoon, Menu, X } from "lucide-react";
 import { navItems } from "@/content/nav";
 
 export function SiteHeader() {
@@ -65,7 +66,7 @@ export function SiteHeader() {
             aria-label="Switch colour theme"
             title="Switch light / dark"
           >
-            <span aria-hidden="true">◐</span>
+            <SunMoon size={19} strokeWidth={1.6} aria-hidden="true"/>
           </button>
           <button
             ref={menu}
@@ -76,7 +77,7 @@ export function SiteHeader() {
             onClick={() => setOpen(!open)}
           >
             {open ? "Close" : "Menu"}
-            <span aria-hidden="true">{open ? "−" : "+"}</span>
+            {open ? <X size={18} aria-hidden="true"/> : <Menu size={18} aria-hidden="true"/>}
           </button>
         </div>
       </div>
