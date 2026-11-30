@@ -1,31 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="BoggersTheFish — verifier-first AI, research software, and open systems">
-  <defs>
-    <radialGradient id="glow" cx="78%" cy="28%" r="70%">
-      <stop offset="0" stop-color="#31522f"/>
-      <stop offset=".52" stop-color="#172515"/>
-      <stop offset="1" stop-color="#091009"/>
-    </radialGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="#c9a45c" stroke-opacity=".08"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect width="1200" height="630" fill="url(#grid)"/>
-  <rect x="72" y="68" width="1056" height="494" rx="22" fill="#071007" fill-opacity=".38" stroke="#c9a45c" stroke-opacity=".35"/>
-  <text x="112" y="145" fill="#c9a45c" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="4">BEN MICHALEK / BOGGERSTHEFISH</text>
-  <text x="112" y="250" fill="#f3e7c5" font-family="Georgia, serif" font-size="72" font-weight="700">AI systems that must</text>
-  <text x="112" y="332" fill="#c9a45c" font-family="Georgia, serif" font-size="72" font-weight="700">show their work.</text>
-  <text x="112" y="408" fill="#f3e7c5" fill-opacity=".72" font-family="Arial, sans-serif" font-size="27">Verifier-first AI · Published research software · Open systems</text>
-  <g transform="translate(112 474)">
-    <rect width="260" height="48" rx="24" fill="#c9a45c" fill-opacity=".13" stroke="#c9a45c" stroke-opacity=".55"/>
-    <text x="24" y="31" fill="#f3e7c5" font-family="Arial, sans-serif" font-size="18" font-weight="700">PRIME v1.0.0 · ZENODO</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">BoggersTheFish fish print</title>
+  <rect width="1200" height="630" fill="#eee6d5"/>
+  <path d="M48 52h1104M48 577h1104" stroke="#26211b" stroke-width="2"/>
+  <rect x="538" y="97" width="614" height="434" fill="#a73522"/>
+  <g transform="translate(610 105) scale(.62)">
+    <path fill="#f3dfad" d="M25 345C145 165 380 180 577 326L777 221 749 344 778 465 578 365C384 510 145 522 25 345Z"/>
+    <path fill="none" stroke="#a73522" stroke-width="4" d="M96 348c168-91 345-88 487-3M96 348c168 92 345 88 487-3m0 0 180-96m-180 96 180 90M178 242q99 112 0 208m80-221q106 126 0 237m82-224q96 112 0 209m88-190q88 94 0 170m72-132q65 53 0 106"/>
+    <circle cx="111" cy="319" r="12" fill="#a73522"/>
   </g>
-  <g transform="translate(941 164)" fill="none" stroke="#c9a45c">
-    <circle r="64" stroke-opacity=".7"/>
-    <circle r="30" stroke-opacity=".42"/>
-    <path d="M-110 34L-42 10M42-6l86-52M-4 66l50 84" stroke-opacity=".42"/>
-    <circle cx="-110" cy="34" r="9" fill="#c9a45c"/>
-    <circle cx="128" cy="-58" r="9" fill="#8ab883"/>
-    <circle cx="46" cy="150" r="9" fill="#f3e7c5"/>
-  </g>
+  <text x="48" y="144" font-family="monospace" font-size="22" fill="#26211b">BEN MICHALEK</text>
+  <text x="48" y="298" font-family="serif" font-size="60" fill="#26211b">BoggersTheFish</text>
+  <text x="48" y="359" font-family="sans-serif" font-size="25" fill="#26211b">Software, worlds &amp; research</text>
 </svg>

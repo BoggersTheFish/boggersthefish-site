@@ -5,6 +5,7 @@ const isGitHubPages = process.env.GITHUB_PAGES === "true";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
+  env: { NEXT_PUBLIC_BASE_PATH: isGitHubPages ? "/boggersthefish-site" : "" },
   basePath: isGitHubPages ? "/boggersthefish-site" : undefined,
   assetPrefix: isGitHubPages ? "/boggersthefish-site/" : undefined,
   images: {
@@ -16,13 +17,12 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "github.com" },
     ],
   },
-  // Prevents TS/ESLint errors from blocking the Vercel deployment.
-  // Type checking still runs locally via `tsc --noEmit`.
+  // Deployment must pass the same checks as local development.
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   eslint: {
-    ignoreDuringBuilds: true,
+    ignoreDuringBuilds: false,
   },
 };
 

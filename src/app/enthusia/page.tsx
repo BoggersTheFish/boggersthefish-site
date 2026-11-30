@@ -62,6 +62,7 @@ const development = [
 export default function EnthusiaPage() {
   return (
     <section>
+      <div className="shell archive-notice">Historical server overview. See the <Link href="/work/enthusia">updated case study</Link> for current repository context and contribution boundaries.</div>
       <div className="enthusia-page-hero">
         <div className="hero-coordinate-grid" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">

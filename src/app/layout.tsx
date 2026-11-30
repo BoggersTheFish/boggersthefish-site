@@ -1,18 +1,26 @@
+import Link from "next/link";
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./pressroom.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/content/site";
 
-const inter = Inter({
-  subsets: ["latin"],
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+const inter = localFont({
+  src: "./fonts/inter-normal.woff2",
+  weight: "400 800",
   display: "swap",
   variable: "--font-inter",
 });
 
-const ebGaramond = EB_Garamond({
-  subsets: ["latin"],
+const instrument = localFont({
+  src: [
+    { path: "./fonts/instrument-serif-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
+  ],
   display: "swap",
   variable: "--font-serif",
 });
@@ -62,7 +70,7 @@ export const metadata: Metadata = {
         url: `${site.url}${site.ogImage}`,
         width: 1200,
         height: 630,
-        alt: `${site.name} field archive card`,
+        alt: `${site.name} personal portfolio`,
       },
     ],
   },
@@ -82,14 +90,14 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: `${basePath}/favicon.svg`,
+    shortcut: `${basePath}/favicon.svg`,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#102015",
-  colorScheme: "dark",
+  themeColor: "#f3ede0",
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -130,18 +138,39 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${ebGaramond.variable}`}
+      className={`${inter.variable} ${instrument.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('bf-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="min-h-screen overflow-x-hidden bg-forest-dark font-sans text-cream antialiased">
+      <body className="font-sans antialiased">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <SiteHeader />
-        <main>{children}</main>
+        <noscript>
+          <nav className="no-js-nav" aria-label="Site navigation">
+            <Link href="/">Home</Link>
+            <Link href="/projects/">Work</Link>
+            <Link href="/research/">Research</Link>
+            <Link href="/lab/">Lab</Link>
+            <Link href="/about/">About</Link>
+            <Link href="/archive/">Archive</Link>
+            <Link href="/contact/">Contact</Link>
+          </nav>
+        </noscript>
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

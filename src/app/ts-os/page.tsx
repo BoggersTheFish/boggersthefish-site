@@ -1,5 +1,8 @@
-import { permanentRedirect } from "next/navigation";
+import { ArchiveRedirect, archiveRedirectMetadata } from "@/components/ArchiveRedirect";
 
-export default function TsOsPage() {
-  permanentRedirect("/projects/ts-core");
+const target = "/projects/ts-core/";
+export const metadata = archiveRedirectMetadata(target);
+
+export default function Page() {
+  return <ArchiveRedirect href={target} title="TS-Core" />;
 }

@@ -1,70 +1,62 @@
-import Link from "next/link";
-import { ExternalLink, Github, Mail } from "lucide-react";
-import { ParchmentCard } from "@/components/ParchmentCard";
-import { links, site } from "@/content/site";
+import { PageHeading, TextLink } from "@/components/Editorial";
+import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
-
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Contact and collaboration routes for BoggersTheFish TS research.",
+  description:
+    "Get in touch with Ben Michalek about research, engineering, collaboration or an interesting problem.",
   path: "/contact",
 });
-
-const areas = [
-  "reproducibility",
-  "mechanistic interpretability",
-  "graph reasoning",
-  "provenance systems",
-  "small model experiments",
-  "benchmark design",
-  "docs/site help",
-];
-
-export default function ContactPage() {
+export default function Contact() {
   return (
-    <section className="page-shell">
-      <div className="page-intro">
-        <p className="field-label text-gold">Contact / collaborate</p>
-        <h1>Bring a repo, receipt, or test.</h1>
-        <p>
-          The best collaboration starts with a specific repo, receipt, or reproducible test.
+    <div className="shell">
+      <PageHeading
+        eyebrow="Say hello / 05"
+        title={
+          <>
+            An interesting problem
+            <br />
+            is a good <em>introduction.</em>
+          </>
+        }
+      >
+        Research questions, engineering projects, useful criticism and
+        unexpected connections. I’d like to hear what you’re working on.
+      </PageHeading>
+      <section className="section">
+        <p className="eyebrow mb-5">Email is the best place to start</p>
+        <a className="contact-address" href={`mailto:${site.email}`}>
+          {site.email} ↗
+        </a>
+        <p className="mt-6 text-sm" style={{ color: "var(--muted)" }}>
+          Opens your email app. No account or contact form required.
         </p>
-      </div>
-
-      <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
-        <ParchmentCard tone="dark">
-          <p className="field-label mb-4 text-gold">Contact links</p>
-          <div className="space-y-3">
-            <Link href={links.email} className="plaque-button">
-              <Mail className="h-4 w-4" />
-              Primary: {site.email}
-            </Link>
-            <Link href={links.domainEmail} className="plaque-button secondary">
-              <Mail className="h-4 w-4" />
-              Domain alias: {site.domainEmail}
-            </Link>
-            <Link href={links.github} target="_blank" rel="noopener noreferrer" className="plaque-button">
-              <Github className="h-4 w-4" />
-              GitHub
-            </Link>
-            <Link href={links.huggingFace} target="_blank" rel="noopener noreferrer" className="plaque-button">
-              Hugging Face
-              <ExternalLink className="h-4 w-4" />
-            </Link>
-          </div>
-        </ParchmentCard>
-
-        <ParchmentCard>
-          <p className="field-label mb-4 text-brown">Open collaboration areas</p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {areas.map((area) => <span key={area} className="field-chip">{area}</span>)}
-          </div>
-          <p className="mt-6 text-sm leading-7 text-ink/75">
-            Useful messages include the exact claim being tested, the artifact or
-            repo involved, the expected replay command, and the failure mode you want to inspect.
+      </section>
+      <section className="prose-columns">
+        <h2>
+          Give me a little
+          <br />
+          context.
+        </h2>
+        <div>
+          <p>
+            A short introduction, the problem you’re exploring and a relevant
+            link are plenty. For research questions, a particular claim, paper
+            or reproducible example makes the conversation easier to ground.
           </p>
-        </ParchmentCard>
+          <p>
+            You do not need a polished proposal to get in touch. Please avoid
+            sending sensitive personal records in an initial email.
+          </p>
+          <div className="hero-actions">
+            <TextLink href={site.github}>GitHub</TextLink>
+            <TextLink href={site.huggingFace}>Hugging Face</TextLink>
+          </div>
+        </div>
+      </section>
+      <div className="section">
+        <TextLink href="/projects">Explore the work first</TextLink>
       </div>
-    </section>
+    </div>
   );
 }

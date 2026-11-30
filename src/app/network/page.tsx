@@ -1,5 +1,8 @@
-import { permanentRedirect } from "next/navigation";
+import { ArchiveRedirect, archiveRedirectMetadata } from "@/components/ArchiveRedirect";
 
-export default function NetworkPage() {
-  permanentRedirect("/about");
+const target = "/about/";
+export const metadata = archiveRedirectMetadata(target);
+
+export default function Page() {
+  return <ArchiveRedirect href={target} title="About" />;
 }

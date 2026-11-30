@@ -1,9 +1,9 @@
 export const site = {
   name: "BoggersTheFish",
-  tagline: "Verifier-first AI · Research software · Open systems",
-  title: "Verifier-first AI, published research, and open-source systems",
+  tagline: "Software, worlds & research",
+  title: "Ben Michalek — software, worlds & research",
   description:
-    "Ben Michalek / BoggersTheFish builds verifier-first AI and reproducible research software, publishes PRIME and related work on Zenodo, contributes to Enthusia SMP, and develops open-source systems.",
+    "Ben Michalek’s personal site for software, Minecraft worlds, mathematical experiments, archives and published research.",
   url: "https://www.boggersthefish.com",
   email: "boggersthefish@gmail.com",
   domainEmail: "boggersthefish@boggersthefish.com",
@@ -11,7 +11,7 @@ export const site = {
   huggingFace: "https://huggingface.co/BoggersTheFish",
   zenodo: "https://zenodo.org/search?q=creators.name%3A%22Michalek%2C%20Ben%22",
   enthusia: "https://enthusia.info",
-  ogImage: "/og-image.svg",
+  ogImage: "/exhibits/social.jpg",
 };
 
 export const links = {

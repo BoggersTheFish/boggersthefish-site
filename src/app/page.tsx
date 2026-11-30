@@ -1,267 +1,109 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Blocks,
-  BookOpenCheck,
-  Braces,
-  ExternalLink,
-  Gamepad2,
-  Github,
-} from "lucide-react";
-import { Hero } from "@/components/Hero";
-import { SectionHeading } from "@/components/SectionHeading";
-import {
-  bio,
-  currentProgramme,
-  openSourceProjects,
-  publications,
-  verifiedLinks,
-} from "@/content/current";
+import { DrawingTable } from "@/components/DrawingTable";
+import { EnthusiaScene } from "@/components/EnthusiaScene";
+import { MotionPlate } from "@/components/MotionPlate";
+import { SystemDrawing } from "@/components/SystemDrawing";
+import { TextLink } from "@/components/Editorial";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/content/site";
+import { publications } from "@/content/current";
+import { enthusiaScene } from "@/lib/exhibits";
 
-export const metadata = pageMetadata({
-  title: site.title,
-  description: site.description,
-  path: "/",
-});
+export const metadata = pageMetadata({ title: site.title, description: site.description, path: "/" });
 
-const standards = [
-  "Model confidence is never accepted as proof by itself.",
-  "Failed gates and negative results remain part of the record.",
-  "Public claims link to source, a DOI, a receipt, or a visible limitation.",
-  "Version names are separated from the evidence that supports them.",
-];
-
-export default function HomePage() {
+export default function Home() {
   return (
-    <>
-      <Hero />
-
-      <section className="page-shell">
-        <SectionHeading
-          eyebrow="Current programme"
-          title="One research direction, three public surfaces"
-        >
-          <p>
-            PRIME is the current synthesis. The adaptive-state publication
-            establishes its evidence lineage; the Thinking System repository
-            carries the wider open-source programme.
-          </p>
-        </SectionHeading>
-        <div className="grid gap-5 lg:grid-cols-3">
-          {currentProgramme.map((item, index) => (
-            <article key={item.title} className="modern-card group">
-              <div className="flex items-start justify-between gap-4">
-                <span className="index-mark">0{index + 1}</span>
-                <span className="rounded-full border border-gold/20 px-2.5 py-1 text-[0.67rem] font-bold uppercase tracking-[0.12em] text-cream/50">
-                  {item.status}
-                </span>
-              </div>
-              <p className="field-label mt-8 text-gold">{item.kicker}</p>
-              <h2 className="mt-3 font-serif text-3xl font-semibold text-cream">
-                {item.title}
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-cream/68">{item.body}</p>
-              <Link
-                href={item.href}
-                target={item.href.startsWith("http") ? "_blank" : undefined}
-                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-gold"
-              >
-                {item.action}
-                <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-y border-gold/15 bg-black/15">
-        <div className="page-shell">
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-            <div>
-              <p className="field-label text-gold">Evidence standard</p>
-              <h2 className="mt-4 max-w-lg font-serif text-4xl font-semibold leading-tight text-cream sm:text-5xl">
-                Credibility lives in the boundary, not the branding.
-              </h2>
-              <p className="mt-5 max-w-lg text-base leading-8 text-cream/66">
-                The archive deliberately distinguishes implemented mechanisms,
-                frozen benchmark results, historical lineage, and open
-                hypotheses.
-              </p>
-              <Link href="/proof-bank" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-gold">
-                Open the proof bank <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {standards.map((standard, index) => (
-                <div key={standard} className="evidence-rule">
-                  <span className="font-mono text-xs text-gold">R{index + 1}</span>
-                  <p className="text-sm leading-6 text-cream/72">{standard}</p>
-                </div>
-              ))}
-            </div>
+    <div className="home-press">
+      <section className="shell press-cover" aria-labelledby="cover-title">
+        <div className="cover-text">
+          <p className="press-label">Personal site of Ben Michalek</p>
+          <h1 id="cover-title"><span>A place for</span>{" "}<em>things I make.</em></h1>
+          <p className="cover-summary">I build software, work on Minecraft worlds, and keep a record of the experiments along the way.</p>
+          <div className="cover-links">
+            <a className="ink-button" href="#selected">Explore the work <span aria-hidden="true">↓</span></a>
+            <Link className="inline-link" href="/about">About me <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
+        <MotionPlate
+          image="fish.webp"
+          film="opening.mp4"
+          alt="An engraved fish printed in cream and vermilion, with curved cross sections and lines of flowing water"
+          caption="The fish, first impression"
+          playLabel="Play opening"
+          eager
+        />
       </section>
 
-      <section className="page-shell">
-        <SectionHeading eyebrow="Published research software" title="Permanent records, not launch-post claims">
-          <p>
-            The current programme is deposited on Zenodo with versioned
-            metadata, stable DOIs, artifact files, and explicit claim boundaries.
-          </p>
-        </SectionHeading>
-        <div className="space-y-4">
-          {publications.map((publication) => (
-            <article key={publication.doi} className="publication-row">
-              <div className="lg:col-span-2">
-                <p className="field-label text-gold">{publication.date}</p>
-                <p className="mt-2 text-xs text-cream/46">{publication.type}</p>
-              </div>
-              <div className="lg:col-span-7">
-                <h2 className="font-serif text-2xl font-semibold text-cream">
-                  {publication.title}
-                </h2>
-                <p className="mt-3 max-w-3xl text-sm leading-7 text-cream/64">
-                  {publication.summary}
-                </p>
-              </div>
-              <div className="flex flex-col items-start gap-3 lg:col-span-3 lg:items-end">
-                <code className="text-xs text-cream/48">{publication.doi}</code>
-                <Link
-                  href={publication.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-gold"
-                >
-                  Zenodo record <ExternalLink className="h-4 w-4" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="mt-6">
-          <Link href="/publications" className="plaque-button secondary">
-            <BookOpenCheck className="h-4 w-4" />
-            Publication details
-          </Link>
-        </div>
-      </section>
-
-      <section className="page-shell pt-2">
-        <div className="enthusia-feature">
-          <div className="relative z-10 max-w-2xl">
-            <p className="field-label text-emerald-200">Applied systems · Minecraft</p>
-            <h2 className="mt-4 font-serif text-4xl font-semibold text-white sm:text-5xl">
-              Developer on Enthusia SMP
-            </h2>
-            <p className="mt-5 text-base leading-8 text-white/72">
-              Enthusia is a permanent, vanilla-based semi-anarchy survival
-              server for Java and Bedrock. Ben contributes to the server and its
-              plugin ecosystem, including market, currency, guild, and framework
-              work.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/enthusia" className="plaque-button">
-                <Gamepad2 className="h-4 w-4" />
-                View the work
-              </Link>
-              <Link
-                href={verifiedLinks.enthusia}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="plaque-button secondary"
-              >
-                Enthusia SMP <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-          <div className="server-map relative z-10" aria-label="Enthusia development areas">
-            {[
-              ["Permanent world", "Long-lived community systems"],
-              ["Player economy", "Markets and raw-gold trade"],
-              ["Guild systems", "Identity and progression"],
-              ["Crossplay", "Java and Bedrock support"],
-            ].map(([title, body]) => (
-              <div key={title} className="server-node">
-                <span />
-                <div>
-                  <p className="text-sm font-bold text-white">{title}</p>
-                  <p className="mt-1 text-xs text-white/50">{body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-shell pt-6">
-        <SectionHeading eyebrow="Open source" title="Research code and real-world systems">
-          <p>
-            Current work spans verifier-governed research, language and state
-            tooling, GPU experiments, web software, and Minecraft plugins.
-          </p>
-        </SectionHeading>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {openSourceProjects.map((project) => (
-            <Link
-              key={project.title}
-              href={project.href}
-              target={project.href.startsWith("http") ? "_blank" : undefined}
-              rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="repo-card group"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <Braces className="h-5 w-5 text-gold" />
-                <span className="text-[0.67rem] font-bold uppercase tracking-[0.12em] text-cream/42">
-                  {project.language}
-                </span>
-              </div>
-              <p className="field-label mt-6 text-gold">{project.role}</p>
-              <h3 className="mt-2 font-mono text-base font-bold text-cream">
-                {project.title}
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-cream/62">{project.body}</p>
-              <ArrowUpRight className="mt-6 h-4 w-4 text-gold transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      <section className="shell home-selection" id="selected" aria-labelledby="selected-title">
+        <header className="press-section-heading">
+          <h2 id="selected-title">Selected work</h2>
+          <TextLink href="/projects">Full project index</TextLink>
+        </header>
+        <div className="selected-spread">
+          <article className="feature-world">
+            <Link className="feature-image" href="/work/enthusia" tabIndex={-1} aria-hidden="true">
+              <EnthusiaScene sizes="(max-width: 750px) 95vw, 57vw" />
             </Link>
-          ))}
-        </div>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/projects" className="plaque-button secondary">
-            <Blocks className="h-4 w-4" />
-            Browse open source
-          </Link>
-          <Link
-            href={verifiedLinks.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="plaque-button secondary"
-          >
-            <Github className="h-4 w-4" />
-            GitHub profile
-          </Link>
+            <div className="feature-credit"><a href={enthusiaScene.source}>Enthusia SMP · Season 1 spawn</a></div>
+            <div className="feature-caption">
+              <p className="press-label">Multiplayer worlds</p>
+              <h3><Link href="/work/enthusia">Enthusia &amp; server systems <span aria-hidden="true">↗</span></Link></h3>
+              <p>Market stalls, guilds and the plugins behind a persistent Minecraft world.</p>
+            </div>
+          </article>
+          <div className="selected-side">
+            <article className="feature-thinking">
+              <Link className="feature-diagram" href="/work/thinking-system" tabIndex={-1} aria-hidden="true">
+                <SystemDrawing kind="authority" />
+              </Link>
+              <div className="feature-caption">
+                <p className="press-label">Research software · Alpha</p>
+                <h3><Link href="/work/thinking-system">Thinking System <span aria-hidden="true">↗</span></Link></h3>
+                <p>Reasoning with inspectable state, explicit constraints and a verifier.</p>
+              </div>
+            </article>
+            <article className="feature-archive">
+              <div className="feature-caption">
+                <p className="press-label">Archival tools · Private prototype</p>
+                <h3><Link href="/work/photo-registry">Photo Registry <span aria-hidden="true">↗</span></Link></h3>
+                <p>Catalogue photographs and scans while preserving the originals.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section className="page-shell pt-3">
-        <div className="bio-strip">
-          <div className="bio-monogram" aria-hidden="true">BM</div>
-          <div>
-            <p className="field-label text-gold">About Ben</p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-cream">
-              Independent researcher. Software developer. Server builder.
-            </h2>
-            <p className="mt-4 max-w-4xl text-sm leading-7 text-cream/66">{bio.short}</p>
+      <section className="drawing-band" aria-labelledby="drawing-title">
+        <div className="shell drawing-spread">
+          <div className="drawing-copy">
+            <p className="press-label">From the lab</p>
+            <h2 id="drawing-title">Draw the relationship.</h2>
+            <p>A line winds around the origin while its distance from the centre varies. Change the ratio to see when it closes. Shift the phase to move the peaks around the line.</p>
+            <TextLink href="/lab">Explore the lab</TextLink>
           </div>
-          <Link href="/about" className="plaque-button secondary shrink-0">
-            About
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <DrawingTable />
         </div>
       </section>
-    </>
+
+      <section className="shell press-reading" aria-labelledby="reading-title">
+        <header className="press-section-heading">
+          <h2 id="reading-title">Research in print</h2>
+          <TextLink href="/publications">All publications</TextLink>
+        </header>
+        <div className="press-publications">
+          {publications.map((publication) => (
+            <article key={publication.doi}>
+              <p className="press-label">{publication.date}</p>
+              <div><h3><a href={publication.href}>{publication.title}</a></h3><p>{publication.summary}</p></div>
+              <a className="inline-link" href={publication.href} aria-label={`Zenodo record for ${publication.title}`}>Zenodo <span aria-hidden="true">↗</span></a>
+            </article>
+          ))}
+        </div>
+        <div className="archive-doorway">
+          <p>Older interfaces, project history and the records behind the research.</p>
+          <TextLink href="/archive">Enter the archive</TextLink>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -1,40 +1,102 @@
-import { ParchmentCard } from "@/components/ParchmentCard";
-import { SectionHeading } from "@/components/SectionHeading";
+import Link from "next/link";
+import { DrawingTable } from "@/components/DrawingTable";
+import { PageHeading, TextLink } from "@/components/Editorial";
+import { work } from "@/content/work";
 import { pageMetadata } from "@/lib/metadata";
-
 export const metadata = pageMetadata({
-  title: "Lab / Constraint Graph Playground",
-  description: "Auditable prototype for constraint graph tension and relaxation.",
+  title: "Lab",
+  description:
+    "Exploratory engineering: finite language systems, GPU experiments, agent orchestration and private computing prototypes.",
   path: "/lab",
 });
-
-export default function LabPage() {
+const experiments = [
+  {
+    title: "Adaptive Engine Lab",
+    label: "Public research experiment",
+    href: "https://github.com/BoggersTheFish/ts-adaptive-engine-lab",
+    body: "Finite construction learning, witness-guided representation repair and controlled agent fixtures. Supplied scaffolding and unresolved cases remain explicit.",
+  },
+  {
+    title: "TensionForge",
+    label: "Public GPU experiment",
+    href: "/projects/tensionforge",
+    body: "Custom OpenCL operations and CPU-reference verification on legacy hardware. A narrow runtime experiment, not a general training-performance claim.",
+  },
+  {
+    title: "TensionLM",
+    label: "Historical model experiment",
+    href: "/projects/tensionlm",
+    body: "Earlier experiments in tension-based language modelling. The archived repository and checkpoints remain available with their original limitations.",
+  },
+  {
+    title: "PRIME working checkpoint",
+    label: "Unofficial / unfinished",
+    href: "https://github.com/BoggersTheFish/prime-v19-checkpoint",
+    body: "Later development material whose README explicitly warns of missing parts and possible overclaims. It is not the published v1.0.0 release.",
+  },
+];
+export default function Lab() {
   return (
-    <section className="page-shell">
-      <div className="page-intro">
-        <p className="field-label text-gold">Lab</p>
-        <h1>Constraint Graph Playground.</h1>
-        <p>
-          An auditable prototype/demo for constraint graph tension and relaxation dynamics.
-        </p>
-      </div>
-
-      <SectionHeading title="TS v0.6 Demo">
-        <p>
-          Important correctness note: imported receipts must be re-evaluated locally.
-          Hash validity alone is not enough if the imported verifier result does not
-          match local recomputation.
-        </p>
-      </SectionHeading>
-
-      <ParchmentCard tone="dark">
-        <div className="text-center py-12">
-          <p className="field-label mb-2 text-gold">TODO</p>
-          <p className="text-sm text-cream/70">
-            Wire in the TS v0.6 demo HTML constraint graph visualizer.
+    <div className="shell">
+      <PageHeading title="The lab">
+        Mathematical drawings, public experiments and notes on prototypes.
+      </PageHeading>
+      <section className="drawing-band lab-drawing" aria-labelledby="lab-drawing-title">
+        <div className="drawing-spread">
+          <div className="drawing-copy">
+            <h2 id="lab-drawing-title">Draw the relationship.</h2>
+            <p>Set the number of cycles per turn. The curve modulates its radius as it travels around the centre. Phase moves the peaks.</p>
+          </div>
+          <DrawingTable />
+        </div>
+      </section>
+      <section className="section">
+        <div className="section-header">
+          <div>
+            <p className="eyebrow">Open notebooks</p>
+            <h2>Public experiments</h2>
+          </div>
+        </div>
+        <div className="reading-grid">
+          {experiments.map((p) => (
+            <Link className="reading-row" href={p.href} key={p.title}>
+              <p className="eyebrow">{p.label}</p>
+              <h3>{p.title} ↗</h3>
+              <p>{p.body}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="section-header">
+          <div>
+            <p className="eyebrow">Behind the scenes</p>
+            <h2>Private prototypes</h2>
+          </div>
+          <p>
+            High-level engineering notes only. The underlying archives,
+            operational access and personal records are not public.
           </p>
         </div>
-      </ParchmentCard>
-    </section>
+        <div className="reading-grid">
+          {work
+            .filter((p) => p.status.startsWith("Private"))
+            .map((p) => (
+              <Link
+                href={`/work/${p.slug}`}
+                className="reading-row"
+                key={p.slug}
+              >
+                <p className="eyebrow">{p.status}</p>
+                <h3>{p.title} ↗</h3>
+                <p>{p.summary}</p>
+              </Link>
+            ))}
+        </div>
+        <div className="section-end">
+          <TextLink href="/projects">All selected work</TextLink>
+        </div>
+      </section>
+    </div>
   );
 }

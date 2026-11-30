@@ -1,49 +1,31 @@
-export type NavItem = {
-  href: string;
-  label: string;
-};
-
+export type NavItem = { href: string; label: string };
 export const navItems: NavItem[] = [
-  { href: "/", label: "Home" },
+  { href: "/projects", label: "Work" },
   { href: "/research", label: "Research" },
-  { href: "/publications", label: "Publications" },
-  { href: "/projects", label: "Open Source" },
-  { href: "/enthusia", label: "Enthusia SMP" },
+  { href: "/lab", label: "Lab" },
   { href: "/about", label: "About" },
+  { href: "/archive", label: "Archive" },
 ];
-
 export const quickLinks = [
   {
-    label: "PRIME v1.0.0",
-    href: "https://doi.org/10.5281/zenodo.22058441",
-    note: "The current verifier-governed architecture and sealed release.",
-    external: true,
+    label: "Selected work",
+    href: "/projects",
+    note: "Research, systems and playful engineering.",
   },
   {
     label: "Publications",
     href: "/publications",
-    note: "Permanent Zenodo records, versions, DOIs, and artifact boundaries.",
+    note: "Permanent records and their boundaries.",
   },
   {
-    label: "Open Source",
-    href: "/projects",
-    note: "Current repositories plus the preserved research lineage.",
-  },
-  {
-    label: "Enthusia SMP",
-    href: "/enthusia",
-    note: "Minecraft server development, plugins, and community systems.",
+    label: "Archive",
+    href: "/archive",
+    note: "The longer history, with receipts.",
   },
   {
     label: "GitHub",
     href: "https://github.com/BoggersTheFish",
-    note: "Public research software and server-development work.",
-    external: true,
-  },
-  {
-    label: "Hugging Face",
-    href: "https://huggingface.co/BoggersTheFish",
-    note: "Earlier model artifacts, checkpoints, and research receipts.",
+    note: "Public source repositories.",
     external: true,
   },
 ];

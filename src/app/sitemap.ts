@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { blogPosts } from "@/content/blog";
 import { docs } from "@/content/docs";
 import { projects, supportProjects } from "@/content/projects";
+import { work } from "@/content/work";
 import { site } from "@/content/site";
 
 export const dynamic = "force-static";
@@ -11,6 +12,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   return [
+    ...["/archive", "/lab"].map((path) => ({
+      url: `${base}${path}/`,
+      lastModified: new Date("2026-10-26"),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...work.map((project) => ({
+      url: `${base}/work/${project.slug}/`,
+      lastModified: new Date("2026-10-26"),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${base}/`,
       lastModified: now,
@@ -51,7 +64,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}${project.href}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
-      priority: project.status === "Live" || project.status === "Active" ? 0.85 : 0.75,
+      priority:
+        project.status === "Live" || project.status === "Active" ? 0.85 : 0.75,
     })),
     {
       url: `${base}/proof-bank`,
